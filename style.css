@@ -1,0 +1,63 @@
+body {
+    margin: 0;
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: rgb(19, 19, 22);
+}
+
+.rockWhole {
+    position: relative;
+    height: 300px;
+}
+
+/*All the rocky stufffff*/
+#rock {
+    height: 300px;
+    display: block;
+    transition: transform 0.25s ease;
+    cursor: pointer;
+    user-select: none;
+}
+
+.pupil {
+    position: absolute;
+    width: 15px;
+    height: 15px;
+    background: #222;
+    border-radius: 50%;
+    transform: translate(-50%,-50%);
+    pointer-events: none;
+    /*personal gripe but they start somewhere else, so I hide untill they in right place*/
+    opacity: 0; 
+}
+
+.blush {
+    position: absolute;
+    width: 25px;
+    height: 15px;
+    background: #ff9db0;
+    border-radius: 50%;
+}
+
+.rockWhole.pet {
+    animation: wiggle 0.4s ease;
+}
+
+@keyframes wiggle {
+    0%,100% {transform: rotate(0deg);}
+    25% {transform: rotate(-10deg);}
+    75% {transform: rotate(10deg);}
+}
+
+.heart {
+    position: fixed;
+    pointer-events: none;
+    font-size: 26px;
+    animation: float 1s ease-out forwards
+}
+
+@keyframes float {
+    to {transform: translateY(-100px); opacity: 0;}
+}
