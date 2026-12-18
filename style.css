@@ -7,12 +7,12 @@ body {
     background-color: rgb(19, 19, 22);
 }
 
+/*All the rocky stufffff*/
 .rockWhole {
     position: relative;
     height: 300px;
 }
 
-/*All the rocky stufffff*/
 #rock {
     height: 300px;
     display: block;
@@ -60,4 +60,35 @@ body {
 
 @keyframes float {
     to {transform: translateY(-100px); opacity: 0;}
+}
+
+/*Action Buttttons*/
+.actions {
+    position: absolute;
+    top: 75%;
+    display: flex;
+    gap: 15px;
+}
+
+.actions button {
+    padding: 13px 30px;
+    font-size: 20px;
+    border-radius: 15%;
+    cursor: pointer;
+    background-color: #b8b5b0;
+    font-family: 'Times New Roman', Times, serif;
+}
+
+.actions button:hover {
+    background-color: #eeeeee;
+    transform: scale(1.1);
+}
+
+#notifications {
+    position: absolute;
+    top: 85%;
+    color: white;
+    font-size: 30px;
+    text-align: center;
+    display: none;
 }

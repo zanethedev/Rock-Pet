@@ -21,6 +21,7 @@ pupilR.style.top  = eyeY + "px";
 pupilL.style.opacity = 1;
 pupilR.style.opacity = 1;
 
+// Rock "direct" interactions
 rock.onclick = function() {
     //resets the rock to replay the animation
     rockWhole.classList.remove("pet");
@@ -36,7 +37,7 @@ rock.onclick = function() {
     love.style.left = (rect.left+180+Math.random() * 60) + "px";
     love.style.top = (rect.top+130)  + "px";
     document.body.appendChild(love)
-    setTimeout(() => love.remove(), 1000);
+    setTimeout(function () { love.remove(); }, 1000);
 
     //blushes
     blushL.className = "blush";
@@ -44,14 +45,14 @@ rock.onclick = function() {
     blushL.style.top  = "230px";
     rockWhole.appendChild(blushL);
     clearTimeout(blushTimerL);
-    blushTimerL = setTimeout(() => blushL.remove(), 3000);
+    blushTimerL = setTimeout(function () { blushL.remove(); }, 3000);
 
     blushR.className = "blush";
     blushR.style.left = "207px";
     blushR.style.top  = "230px";
     rockWhole.appendChild(blushR);
     clearTimeout(blushTimerR);
-    blushTimerR = setTimeout(() => blushR.remove(), 3000);
+    blushTimerR = setTimeout(function () { blushR.remove(); }, 3000);
 }
 
 function moveEye(pupil, eyeX, mouseX, mouseY, rockLeft, rockTop) {
@@ -68,3 +69,40 @@ document.onmousemove = function (e) {
   moveEye(pupilL, eyeLX, e.clientX, e.clientY, r.left, r.top);
   moveEye(pupilR, eyeRX, e.clientX, e.clientY, r.left, r.top);
 };
+
+// Action button stuff
+const eat = document.getElementById("eat");
+const sleep = document.getElementById("sleep");
+const play = document.getElementById("play");
+const notifications = document.getElementById("notifications");
+
+
+function createNotif(message) {
+    notifications.textContent = message;
+    notifications.style.display = "block"
+
+    notifications.style.opacity = "1";
+    clearTimeout(notificationsTimer)
+
+    notificationsTimer = setTimeout(function(){
+        notifications.style.opacity = "0";
+        setTimeout(function(){
+            notifications.style.display = "none"
+        }, 500)
+    }, 2000);
+    
+}
+
+let notificationsTimer;
+
+eat.onclick = function() {
+    createNotif("Rocks don't need to eat silly!")
+}
+
+sleep.onclick = function() {
+    createNotif("Rocks don't need to sleep silly!")
+}
+
+play.onclick = function() {
+    createNotif("game(s) will be added")
+}
