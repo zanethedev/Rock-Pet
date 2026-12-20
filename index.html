@@ -16,6 +16,33 @@
         <button id="sleep">Sleep 🌙</button>
         <button id="play">Play 🌷</button>
     </div>
+    <br>
+    <div id="gamePanel" class="gamePanel">
+        <button id="closeGame" class="gamePanel">
+            <h2>ROCK PAPER SCISSORS!</h2>
+            <p class="gameDesc">Challenge your pet rock to a battle! Choose your move. </p>
+               <div class="choices">
+                    <button class="choice" id="gameChoice">
+                        ✊
+                        <span>ROCK</span>
+                    </button>
+                    <button class="choice" id="gameChoice">
+                        ✋
+                        <span>PAPER</span>
+                    </button>
+                    <button class="choice" id="gameChoice">
+                        ✌️
+                        <span>SCISSORS</span>
+                    </button>
+                </div>
+            <div id="gameResult">Make your move.</div>
+            <div class="score">
+                <span>WINS:<b id ="wins">0</b></span>
+                <span>LOSSES:<b id ="wins">0</b></span>
+                <span>DARWS:<b id ="wins">0</b></span>
+            </div>
+        </button>
+    </div>
         <div id="notifications"></div>
          <script src ="script.js"></script>
     </body>
