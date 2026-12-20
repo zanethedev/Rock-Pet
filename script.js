@@ -74,35 +74,90 @@ document.onmousemove = function (e) {
 const eat = document.getElementById("eat");
 const sleep = document.getElementById("sleep");
 const play = document.getElementById("play");
+
 const notifications = document.getElementById("notifications");
 
+let notificationsTimer;
+let fadeTimer;
 
 function createNotif(message) {
+    clearTimeout(notificationsTimer);
+    clearTimeout(fadeTimer)
+
     notifications.textContent = message;
     notifications.style.display = "block"
-
     notifications.style.opacity = "1";
-    clearTimeout(notificationsTimer)
 
-    notificationsTimer = setTimeout(function(){
+    notificationsTimer = setTimeout(function() {
         notifications.style.opacity = "0";
-        setTimeout(function(){
+        fadeTimer = setTimeout(function(){
             notifications.style.display = "none"
         }, 500)
     }, 2000);
     
 }
 
-let notificationsTimer;
-
 eat.onclick = function() {
+    gamePanel.style.display = "none";
     createNotif("Rocks don't need to eat silly!")
 }
 
 sleep.onclick = function() {
+    gamePanel.style.display = "none";
     createNotif("Rocks don't need to sleep silly!")
 }
 
+
+const gamePanel = document.getElementById("gamePanel");
+const gameResult = document.getElementById("gameResult");
+
+let wins = 0;
+let losses = 0;
+let draws = 0;
+
 play.onclick = function() {
-    createNotif("game(s) will be added")
+    notifications.style.display = "none";
+
+    if (gamePanel.style.display === "block") {
+        gamePanel.style.display = "none";        
+    } else {
+        gamePanel.style.display = "block";
+    }
+};
+
+function playGame(gameChoice) {
+    const rockChoice = "rock";
+    let result = "";
+
+    if (gameChoice === "rock") {
+        result = "ITS A DRAW! Great minds think alike!"
+        draws++
+    }
+
+    else if (gameChoice === "paper") {
+        result = "YOU WIN! Paper beats rock, how unexpected!"
+        wins++
+    }
+
+    else if (gameChoice === "scissors") {
+        result = "YOU LOSE! Rock beats scissors, the nerve!"
+        losses++
+    }
+
+    gameResult.textContent = result;
+    document.getElementById("wins").textContent = wins;
+    document.getElementById("losses").textContent = losses;
+    document.getElementById("draws").textContent = draws;
 }
+
+document.getElementById("rockChoice").onclick = function () {
+    playGame('rock');
+};
+
+document.getElementById("paperChoice").onclick = function () {
+    playGame('paper');
+};
+
+document.getElementById("scissorsChoice").onclick = function () {
+    playGame('scissors');
+};

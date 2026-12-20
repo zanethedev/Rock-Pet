@@ -18,30 +18,32 @@
     </div>
     <br>
     <div id="gamePanel" class="gamePanel">
-        <button id="closeGame" class="gamePanel">
             <h2>ROCK PAPER SCISSORS!</h2>
-            <p class="gameDesc">Challenge your pet rock to a battle! Choose your move. </p>
+            <p class="gameDesc">
+                Challenge your pet rock to a battle! 
+                Choose your move. 
+            </p>
                <div class="choices">
-                    <button class="choice" id="gameChoice">
+                    <button class="choice" id="rockChoice">
                         ✊
                         <span>ROCK</span>
                     </button>
-                    <button class="choice" id="gameChoice">
+                    <button class="choice" id="paperChoice">
                         ✋
                         <span>PAPER</span>
                     </button>
-                    <button class="choice" id="gameChoice">
+                    <button class="choice" id="scissorsChoice">
                         ✌️
                         <span>SCISSORS</span>
                     </button>
                 </div>
+                <br>
             <div id="gameResult">Make your move.</div>
             <div class="score">
                 <span>WINS:<b id ="wins">0</b></span>
-                <span>LOSSES:<b id ="wins">0</b></span>
-                <span>DARWS:<b id ="wins">0</b></span>
+                <span>LOSSES:<b id ="losses">0</b></span>
+                <span>DRAWS:<b id ="draws">0</b></span>
             </div>
-        </button>
     </div>
         <div id="notifications"></div>
          <script src ="script.js"></script>

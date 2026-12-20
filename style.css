@@ -4,7 +4,7 @@ body {
     display: flex;
     align-items: center;
     flex-direction: column;
-    justify-content: flex-start;
+    justify-content: center;
 
     font-family: Arial, Helvetica, sans-serif;
     padding-top: 50px;
@@ -90,15 +90,22 @@ body {
 
 #notifications {
     position: absolute;
-    top: 85%;
-    color: white;
-    font-size: 30px;
-    text-align: center;
+    top: 525px;
+    left: 50%;
+    transform: translateX(-50%);
+
     display: none;
+    opacity: 0;
+    transition: opacity 0.5s ease;
+    color: black;
+    font-size: 25px;
+    text-align: center;
+    width: 90%;
 }
 
 /*Game panel*/
 .gamePanel {
+    display: none;
     width: min(520px,90%);
     box-sizing: border-box;
     padding: 10px;
@@ -122,6 +129,13 @@ body {
     line-height: 1.6;
 }
 
+.choices {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    margin: 25px 0;
+}
+
 .choice {
     flex: 1;
     padding: 10px 10px;
@@ -142,4 +156,30 @@ body {
     background: #eae9e7;
     border-color: #aaa;
     transform: translateY(-3px);
+}
+
+#gameResult {
+    padding-top: 15px;
+    padding-bottom: 5px;
+    padding-left: 15px;
+    padding-right: 15px;
+    background: #f4f2ef;
+    border-radius: 17px;
+    font-weight: bold;
+    min-height: 25px;
+}
+
+/* Scoring */
+.score {
+    display: flex;
+    justify-content: space-around;
+    margin-top: 25px;
+    font-size: 12px;
+    color: #aaa;
+    letter-spacing: 1px;
+}
+
+.score b {
+    color: black;
+    margin-left: 4px;
 }
