@@ -1,17 +1,21 @@
 const rock = document.getElementById("rock");
 const rockWhole = document.querySelector(".rockWhole");
 
-const pupilL = document.getElementById("pupilL");
-const pupilR = document.getElementById("pupilR");
-
 const blushL = document.createElement("div");
 const blushR = document.createElement("div");
 let blushTimerL = null;
 let blushTimerR = null;
 
+const pupilL = document.getElementById("pupilL");
+const pupilR = document.getElementById("pupilR");
+
 const eyeLX = 80;
 const eyeRX = 205;
 const eyeY = 210;
+
+const nameInput = document.getElementById("nameInput");
+const nameConfirm = document.getElementById("nameConfirm");
+const rockName = document.getElementById("rockName");
 
 pupilL.style.left = eyeLX + "px";
 pupilL.style.top  = eyeY + "px";
@@ -161,3 +165,19 @@ document.getElementById("paperChoice").onclick = function () {
 document.getElementById("scissorsChoice").onclick = function () {
     playGame('scissors');
 };
+
+//giving the rock a name
+let savedName = localStorage.getItem("rockName");
+if (savedName) {
+    rockName.textContent = savedName;
+    nameInput.value = savedName;
+}
+
+nameConfirm.onclick = function () {
+    const newName = nameInput.value.trim();
+    if(newName === "") {
+        return;
+    }
+    localStorage.setItem("rockName", newName);
+    rockName.textContent = newName;
+}

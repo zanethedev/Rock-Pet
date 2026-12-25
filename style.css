@@ -102,7 +102,7 @@ body {
     font-size: 20px;
     border-radius: 6px;
     cursor: pointer;
-    background-color: #f4f2ef;
+    background-color: #f8f8f8;
     color: #222;
     font-weight: bold;
 }
@@ -191,4 +191,30 @@ body {
 .score b {
     color: black;
     margin-left: 4px;
+}
+
+/*Nameing*/
+.name {
+    display: flex;
+}
+.name input {
+    padding: 10px;
+    margin-right: 13px;
+    border: 1px solid #aaa;
+    border-radius: 5px;
+    font-size: 14px;
+}
+
+.name button {
+    padding: 10px 15px;
+    border: 1px solid #aaa;
+    font-size: 15px;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+#rockName {
+    font-size: 22px;
+    font-weight: bold;
+    margin: 8px 0;
 }

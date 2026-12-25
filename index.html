@@ -6,11 +6,12 @@
         <title>ROCK.</title>
     </head>
     <body>
-        <div class="rockWhole">
-            <img id ="rock" src="rock.png" alt="rock">
-            <div class="pupil" id="pupilL"></div>
-            <div class="pupil" id="pupilR"></div>
-        </div>
+    <p id="rockName"></p>
+    <div class="rockWhole">
+        <img id ="rock" src="rock.png" alt="rock">
+        <div class="pupil" id="pupilL"></div>
+        <div class="pupil" id="pupilR"></div>
+    </div>
     <div class="actionArea">
         <div id="notifications"></div>
         <div class="actions">
@@ -19,7 +20,6 @@
             <button id="play">Play 🌷</button>
         </div>
     </div>
-
     <br>
     <div id="gamePanel" class="gamePanel">
             <h2>ROCK PAPER SCISSORS!</h2>
@@ -49,6 +49,11 @@
                 <span>DRAWS:<b id ="draws">0</b></span>
             </div>
     </div>
+    <br>
+    <div class="name">
+            <input type="text" id="nameInput" placeholder="What's its name?">
+            <button id="nameConfirm">Confirm Name</button>
+     </div>
          <script src ="script.js"></script>
     </body>
 </html>
