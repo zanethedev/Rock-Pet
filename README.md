@@ -7,4 +7,5 @@
 - You can also give your rock a name! It shows above their head
   - This name is locally stored, so even when you close the website your rock keeps its name!!
 <br>
+
 *NO AI WAS USED IN THIS PROJECT*
