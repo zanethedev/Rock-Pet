@@ -1,3 +1,4 @@
++++WILL BE ENHANCED
 # How to play?
 - Its simple, open up the Github pages website and play!
   - https://zanethedev.github.io/Rock-Pet/
